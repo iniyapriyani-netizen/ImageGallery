@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PhotoBoard Gallery</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>PhotoBoard</h1>
+      <p>Curated photography collection with search &amp; instant preview.</p>
+    </div>
+    <input
+      type="search"
+      id="search-input"
+      class="search-box"
+      placeholder="Search photos..."
+      aria-label="Search photos"
+    />
+  </header>
+
+  <nav class="chips" id="chips">
+    <button class="chip active" data-cat="All">All</button>
+    <button class="chip" data-cat="Landscape">Landscape</button>
+    <button class="chip" data-cat="Coast">Coast</button>
+    <button class="chip" data-cat="Workspace">Workspace</button>
+  </nav>
+
+  <main id="masonry" class="masonry"></main>
+  <p id="empty-msg" class="empty-msg" hidden>No matching photos found.</p>
+
+  <!-- Light Modal Viewer -->
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <strong id="modal-title"></strong>
+          <span id="modal-meta"></span>
+        </div>
+        <div class="modal-actions">
+          <button id="zoom-btn" class="icon-btn" title="Zoom">Zoom</button>
+          <button id="close-btn" class="icon-btn close" aria-label="Close">×</button>
+        </div>
+      </div>
+
+      <div class="modal-stage">
+        <button id="prev-btn" class="nav-btn left" aria-label="Previous">‹</button>
+        <img id="modal-img" src="" alt="" />
+        <button id="next-btn" class="nav-btn right" aria-label="Next">›</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
